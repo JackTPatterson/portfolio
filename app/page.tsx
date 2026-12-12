@@ -18,6 +18,11 @@ const offerings = [
       "An iOS and Android app connected to your existing Shopify store. It covers drop countdowns, early access for your core customers, restock alerts by size, and push notifications the moment a release goes live.",
   },
   {
+    name: "ChatGPT ads & listings",
+    description:
+      "ChatGPT now shows shoppers products and ads. We get your Shopify catalog into it cleanly, make sure OpenAI's crawlers can read your store, set up conversion tracking, and run a capped test so you can see what it brings in before you spend more.",
+  },
+  {
     name: "App rescue & reliability",
     description:
       "Already have an app that struggles on drop day or Black Friday? We find where checkout, wishlists and cart sync break under load, and we fix them before your next launch.",
@@ -79,8 +84,13 @@ export default function JPXHome() {
       <section className="space-y-6 border-t border-border pt-12">
         <div className="text-xs tracking-wider text-muted-foreground">WHAT WE BUILD</div>
         <div className="grid sm:grid-cols-2 gap-6">
-          {offerings.map((o) => (
-            <div key={o.name} className="space-y-3 p-6 border border-border rounded-lg hover:border-muted-foreground/50 transition-colors duration-300">
+          {offerings.map((o, index) => (
+            <div
+              key={o.name}
+              className={`space-y-3 p-6 border border-border rounded-lg hover:border-muted-foreground/50 transition-colors duration-300${
+                offerings.length % 2 === 1 && index === offerings.length - 1 ? " sm:col-span-2" : ""
+              }`}
+            >
               <h2 className="text-lg font-medium">{o.name}</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">{o.description}</p>
             </div>
