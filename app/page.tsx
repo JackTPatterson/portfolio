@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "JPX Software: custom apps & systems for DTC brands",
   description:
     "JPX Software builds mobile apps, drop and restock experiences, and the systems behind them for Shopify brands that have outgrown plug-ins.",
+  alternates: {
+    canonical: "https://www.jpxsoftware.studio/",
+  },
 }
 
 const CONTACT = "jack.patterson@jpxsoftware.studio"
@@ -63,6 +66,18 @@ const steps = [
 export default function JPXHome() {
   return (
     <div className="max-w-3xl mx-auto px-6 sm:px-8 py-16 sm:py-24 space-y-20">
+      <nav className="flex items-center justify-between gap-4 text-sm">
+        <Link href="/" className="py-2 tracking-wider text-muted-foreground hover:text-foreground transition-colors duration-300">
+          JPX SOFTWARE
+        </Link>
+        <Link
+          href="/services"
+          className="py-2 text-foreground hover:text-muted-foreground transition-colors duration-300"
+        >
+          Services
+        </Link>
+      </nav>
+
       <section className="space-y-6">
         <div className="text-xs tracking-wider text-muted-foreground">JPX SOFTWARE</div>
         <h1 className="text-4xl sm:text-5xl font-light tracking-tight">
@@ -142,7 +157,12 @@ export default function JPXHome() {
 
       <footer className="border-t border-border pt-8 text-xs text-muted-foreground flex flex-col sm:flex-row gap-2 sm:justify-between">
         <div>© {new Date().getFullYear()} JPX Software Inc.</div>
-        <div>116 Astor Avenue, St. James, NY 11780</div>
+        <div className="flex flex-col sm:flex-row gap-2 sm:gap-6">
+          <Link href="/services" className="hover:text-foreground transition-colors duration-300">
+            Services
+          </Link>
+          <div>116 Astor Avenue, St. James, NY 11780</div>
+        </div>
       </footer>
     </div>
   )
